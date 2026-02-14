@@ -1,7 +1,13 @@
 import https from "https";
 
-const username = "vxroone69";
+const args = process.argv.slice(2);
+const username = args[0];
+
+if (!username){
+    console.error("error: provide a github username");
+}
 const url = `https://api.github.com/users/${username}/events`;
+
 
 // GitHub API requires options with headers
 const options = {
